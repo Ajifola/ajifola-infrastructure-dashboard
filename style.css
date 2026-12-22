@@ -1,0 +1,306 @@
+
+/* ==========================
+   AJIFOLA INFRASTRUCTURE DASHBOARD
+   MOBILE-FIRST DESIGN
+========================== */
+
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #0f172a;
+    --background-color: #f1f5f9;
+    --card-color: #ffffff;
+    --text-color: #334155;
+    --border-color: #e2e8f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+.dashboard-header {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 25px 5%;
+}
+
+.dashboard-header h1 {
+    font-size: 26px;
+    letter-spacing: 2px;
+}
+
+.dashboard-header p {
+    color: #cbd5e1;
+    margin-top: 5px;
+}
+
+/* MAIN CONTAINER */
+
+.dashboard-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 5%;
+}
+
+.dashboard-intro {
+    margin-bottom: 25px;
+}
+
+.dashboard-intro h2,
+.api-information h2 {
+    color: var(--secondary-color);
+    margin-bottom: 8px;
+}
+
+/* STATUS CARDS */
+
+.status-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.status-card {
+    min-width: 0;
+    background-color: var(--card-color);
+    padding: 22px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+
+.status-card h3 {
+    font-size: 16px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+/* STATUS INDICATORS */
+
+#api-status,
+#database-status {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    background-color: #e2e8f0;
+}
+
+/* STATUS COLOURS */
+
+.status-online {
+    color: #166534 !important;
+    background-color: #dcfce7 !important;
+}
+
+.status-offline {
+    color: #991b1b !important;
+    background-color: #fee2e2 !important;
+}
+
+.status-unknown {
+    color: #92400e !important;
+    background-color: #fef3c7 !important;
+}
+
+/* API INFORMATION */
+
+.api-information {
+    margin-bottom: 30px;
+}
+
+.information-card {
+    background-color: var(--card-color);
+    padding: 22px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.information-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 8px;
+}
+
+/* BUTTON */
+
+.dashboard-actions {
+    margin-top: 25px;
+}
+
+#refresh-button {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#refresh-button:hover {
+    background-color: #1d4ed8;
+}
+
+#refresh-button:focus-visible {
+    outline: 3px solid var(--secondary-color);
+    outline-offset: 3px;
+}
+
+#refresh-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* FOOTER */
+
+footer {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 20px 5%;
+    text-align: center;
+}
+
+/* LIVE MONITORING INDICATOR */
+
+.dashboard-intro h2::after {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-left: 10px;
+    border-radius: 50%;
+    background-color: #16a34a;
+    animation: monitoring-pulse 1.5s infinite;
+}
+
+@keyframes monitoring-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5);
+    }
+
+    70% {
+        box-shadow: 0 0 0 8px rgba(22, 163, 74, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
+    }
+}
+
+/* API RESPONSE TIME INDICATORS */
+
+.response-fast {
+    color: #166534;
+    font-weight: 700;
+}
+
+.response-moderate {
+    color: #92400e;
+    font-weight: 700;
+}
+
+.response-slow {
+    color: #991b1b;
+    font-weight: 700;
+}
+
+/* API PERFORMANCE CHART */
+
+.chart-container {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    overflow-x: auto;
+    min-height: 180px;
+    padding: 22px;
+    margin-top: 15px;
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.chart-bar-item {
+    flex: 1;
+    min-width: 45px;
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid #cbd5e1;
+}
+
+.chart-bar-item span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.chart-bar {
+    width: 100%;
+    max-width: 55px;
+    min-height: 8px;
+    background-color: var(--primary-color);
+    border-radius: 6px 6px 0 0;
+    transition: height 0.3s ease;
+}
+
+/* TABLET */
+
+@media (min-width: 768px) {
+
+    .status-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #refresh-button {
+        width: auto;
+        min-width: 200px;
+    }
+}
+
+/* DESKTOP */
+
+@media (min-width: 1024px) {
+
+    .dashboard-header {
+        padding: 25px 8%;
+    }
+
+    .dashboard-container {
+        padding: 45px 8%;
+    }
+
+    .status-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* ACCESSIBILITY: REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dashboard-intro h2::after {
+        animation: none;
+    }
+
+    .chart-bar {
+        transition: none;
+    }
+}

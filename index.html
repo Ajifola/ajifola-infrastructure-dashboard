@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Ajifola Infrastructure Dashboard for monitoring API health, database connectivity and application performance."
+    >
+
+    <title>Ajifola | Infrastructure Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="dashboard-header">
+        <h1>AJIFOLA</h1>
+        <p>Infrastructure Management Dashboard</p>
+    </header>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <main class="dashboard-container">
+
+        <!-- SYSTEM OVERVIEW -->
+
+        <section
+            class="dashboard-intro"
+            aria-labelledby="overview-heading"
+        >
+            <h2 id="overview-heading">System Overview</h2>
+
+            <p>
+                Monitor your infrastructure and backend services.
+            </p>
+
+            <p id="last-checked">
+                Last checked: Waiting for first check...
+            </p>
+        </section>
+
+
+        <!-- INFRASTRUCTURE STATUS -->
+
+        <section
+            class="status-grid"
+            aria-label="Infrastructure service status"
+        >
+
+            <article class="status-card">
+                <h3>API Status</h3>
+
+                <p
+                    id="api-status"
+                    role="status"
+                    aria-live="polite"
+                    aria-atomic="true"
+                >
+                    Checking...
+                </p>
+            </article>
+
+
+            <article class="status-card">
+                <h3>Database Status</h3>
+
+                <p
+                    id="database-status"
+                    role="status"
+                    aria-live="polite"
+                    aria-atomic="true"
+                >
+                    Not connected
+                </p>
+            </article>
+
+
+            <article class="status-card">
+                <h3>Application Version</h3>
+                <p id="app-version">Loading...</p>
+            </article>
+
+
+            <article class="status-card">
+                <h3>API Response Time</h3>
+                <p id="response-time">Measuring...</p>
+            </article>
+
+        </section>
+
+
+        <!-- API MONITORING HISTORY -->
+
+        <section
+            class="monitoring-history"
+            aria-labelledby="history-heading"
+        >
+
+            <h2 id="history-heading">API Monitoring History</h2>
+
+            <div class="information-card">
+
+                <ul id="response-history">
+                    <li>Waiting for monitoring data...</li>
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- API PERFORMANCE CHART -->
+
+        <section
+            class="performance-chart"
+            aria-labelledby="chart-heading"
+        >
+
+            <h2 id="chart-heading">API Performance Chart</h2>
+
+            <p>
+                Average Response Time:
+                <strong id="average-response-time">
+                    Calculating...
+                </strong>
+            </p>
+
+            <div
+                id="response-chart"
+                class="chart-container"
+                role="group"
+                aria-label="API response time measurements"
+            >
+                <p>Collecting performance data...</p>
+            </div>
+
+        </section>
+
+
+        <!-- API INFORMATION -->
+
+        <section
+            class="api-information"
+            aria-labelledby="api-information-heading"
+        >
+
+            <h2 id="api-information-heading">API Information</h2>
+
+            <div class="information-card">
+                <h3>Welcome Message</h3>
+
+                <p id="api-message">
+                    Waiting for API response...
+                </p>
+            </div>
+
+
+            <div class="information-card">
+                <h3>Description</h3>
+
+                <p id="api-description">
+                    Loading information...
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD ACTIONS -->
+
+        <section
+            class="dashboard-actions"
+            aria-label="Dashboard controls"
+        >
+
+            <button id="refresh-button" type="button">
+                Refresh Dashboard
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>
+            &copy; 2026 Ajifola. Infrastructure Dashboard.
+        </p>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
