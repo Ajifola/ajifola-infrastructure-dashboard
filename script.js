@@ -4,7 +4,7 @@
 // AUTOMATIC MONITORING
 // ==========================
 
-const API_URL = "http://localhost:3003";
+const API_URL = "https://luqmon-api.onrender.com";
 const REFRESH_INTERVAL = 30000;
 
 const apiStatus = document.getElementById("api-status");
@@ -170,12 +170,11 @@ async function loadDashboard() {
             const healthResponse = await fetch(`${API_URL}/health`);
 
             const healthData = await healthResponse.json();
-
             if (
                 healthResponse.ok &&
+                healthData.status === "healthy" &&
                 healthData.database === "connected"
             ) {
-
                 databaseStatus.textContent = "Connected";
                 databaseStatus.className = "status-online";
 
